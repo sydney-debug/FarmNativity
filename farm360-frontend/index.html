@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Connect - Farm Management Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">Farm Connect</h1>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#animals" class="nav-link">Animals</a></li>
+                <li><a href="#crops" class="nav-link">Crops</a></li>
+                <li><a href="#vets" class="nav-link">Vets</a></li>
+                <li><a href="#financial" class="nav-link">Financial</a></li>
+                <li><button id="logout-btn" class="btn-secondary">Logout</button></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Authentication Section -->
+    <section id="auth-section" class="auth-section">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <div id="login-form" class="auth-form active">
+                <h2>Login to Farm Connect</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+            </div>
+
+            <div id="signup-form" class="auth-form">
+                <h2>Create Account</h2>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-role">Role</label>
+                        <select id="user-role" required>
+                            <option value="">Select Role</option>
+                            <option value="farmer">Farmer</option>
+                            <option value="manager">Manager</option>
+                            <option value="vet">Veterinarian</option>
+                            <option value="accountant">Accountant</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <main id="main-content" class="main-content hidden">
+        <!-- Dashboard Overview -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="dashboard-header">
+                <h2>Dashboard</h2>
+                <div class="date-filter">
+                    <label for="date-range">Period:</label>
+                    <select id="date-range">
+                        <option value="7d">Last 7 days</option>
+                        <option value="30d">Last 30 days</option>
+                        <option value="90d">Last 90 days</option>
+                        <option value="1y">Last year</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-cow"></i>
+                    <div class="stat-info">
+                        <h3 id="total-animals">0</h3>
+                        <p>Total Animals</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-seedling"></i>
+                    <div class="stat-info">
+                        <h3 id="total-crops">0</h3>
+                        <p>Active Crops</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <div class="stat-info">
+                        <h3 id="total-income">$0</h3>
+                        <p>Total Income</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="stat-info">
+                        <h3 id="profit-loss">$0</h3>
+                        <p>Profit/Loss</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Income vs Expenses</h3>
+                    <canvas id="income-expense-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Animal Health Overview</h3>
+                    <canvas id="animal-health-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animals Section -->
+        <section id="animals" class="content-section hidden">
+            <div class="section-header">
+                <h2>Animal Management</h2>
+                <button id="add-animal-btn" class="btn-primary">Add Animal</button>
+            </div>
+
+            <div class="animals-grid" id="animals-list">
+                <!-- Animals will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Crops Section -->
+        <section id="crops" class="content-section hidden">
+            <div class="section-header">
+                <h2>Crop Management</h2>
+                <button id="add-crop-btn" class="btn-primary">Add Crop</button>
+            </div>
+
+            <div class="crops-grid" id="crops-list">
+                <!-- Crops will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Vets Section -->
+        <section id="vets" class="content-section hidden">
+            <div class="section-header">
+                <h2>Veterinarian Directory</h2>
+                <button id="find-nearby-vets-btn" class="btn-primary">Find Nearby Vets</button>
+            </div>
+
+            <div class="vet-filters">
+                <input type="text" id="vet-search" placeholder="Search vets...">
+                <select id="vet-specialty">
+                    <option value="">All Specialties</option>
+                    <option value="large-animal">Large Animal</option>
+                    <option value="small-animal">Small Animal</option>
+                    <option value="equine">Equine</option>
+                </select>
+            </div>
+
+            <div class="vets-grid" id="vets-list">
+                <!-- Vets will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Financial Section -->
+        <section id="financial" class="content-section hidden">
+            <div class="section-header">
+                <h2>Financial Management</h2>
+                <div class="financial-actions">
+                    <button id="add-sale-btn" class="btn-secondary">Add Sale</button>
+                    <button id="add-expense-btn" class="btn-secondary">Add Expense</button>
+                    <button id="export-data-btn" class="btn-secondary">Export Data</button>
+                </div>
+            </div>
+
+            <div class="financial-summary">
+                <div class="summary-card">
+                    <h3>Total Sales</h3>
+                    <p id="total-sales">$0</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Expenses</h3>
+                    <p id="total-expenses">$0</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Outstanding Debts</h3>
+                    <p id="outstanding-debts">$0</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="animal-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Add Animal</h2>
+            <form id="animal-form">
+                <div class="form-group">
+                    <label for="animal-name">Name</label>
+                    <input type="text" id="animal-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="animal-species">Species</label>
+                    <select id="animal-species" required>
+                        <option value="">Select Species</option>
+                        <option value="cow">Cow</option>
+                        <option value="sheep">Sheep</option>
+                        <option value="goat">Goat</option>
+                        <option value="pig">Pig</option>
+                        <option value="chicken">Chicken</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="animal-breed">Breed</label>
+                    <input type="text" id="animal-breed">
+                </div>
+                <div class="form-group">
+                    <label for="animal-birth-date">Birth Date</label>
+                    <input type="date" id="animal-birth-date">
+                </div>
+                <div class="form-group">
+                    <label for="animal-weight">Weight (kg)</label>
+                    <input type="number" id="animal-weight" step="0.1">
+                </div>
+                <button type="submit" class="btn-primary">Save Animal</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
