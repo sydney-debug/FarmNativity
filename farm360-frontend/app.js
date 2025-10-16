@@ -2,7 +2,7 @@
 class FarmConnect {
     constructor() {
         this.currentUser = null;
-        this.apiBaseUrl = 'http://localhost:3000'; // Backend server URL - update for production
+        this.apiBaseUrl = window.ENV?.API_BASE_URL || 'http://localhost:3000'; // Backend server URL - set via environment variable for deployment
         this.initializeApp();
     }
 

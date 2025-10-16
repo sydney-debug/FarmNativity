@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: farm-connect-backend
+    env: node
+    buildCommand: cd farm360-backend && npm install
+    startCommand: cd farm360-backend && npm start
+    envVars:
+      - key: SUPABASE_URL
+        fromService:
+          type: secret
+          name: SUPABASE_URL
+      - key: SUPABASE_ANON_KEY
+        fromService:
+          type: secret
+          name: SUPABASE_ANON_KEY
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        fromService:
+          type: secret
+          name: SUPABASE_SERVICE_ROLE_KEY
+      - key: DATABASE_URL
+        fromService:
+          type: secret
+          name: DATABASE_URL
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 10000
+      - key: NODE_ENV
+        value: production

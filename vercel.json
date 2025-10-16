@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "farm360-frontend/index.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "farm360-frontend/index.html"
+    }
+  ],
+  "env": {
+    "API_BASE_URL": "@api-base-url"
+  }
+}
