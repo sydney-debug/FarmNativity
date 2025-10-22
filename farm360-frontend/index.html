@@ -3,87 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farm Connect - Farm Management Platform</title>
+    <meta name="description" content="Farm Connect - Complete farm management platform for tracking animals, crops, finances, and veterinary services.">
+    <meta name="keywords" content="farm management, livestock tracking, crop monitoring, veterinary services, financial reports">
+    <meta name="author" content="Farm Connect Team">
+    <meta property="og:title" content="Farm Connect - Farm Management Platform">
+    <meta property="og:description" content="Track animals, crops, finances, and find veterinarians with our comprehensive farm management system.">
+    <meta property="og:type" content="website">
+    <title>Farm Connect - Smart Farm Management Platform</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <script>
         // Set up environment variables for the frontend
         window.ENV = {
-            API_BASE_URL: '%API_BASE_URL%'
+            API_BASE_URL: 'https://farm-connect-backend.onrender.com'
         };
     </script>
 </head>
 <body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen hidden">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Loading Farm Connect...</p>
+        </div>
+    </div>
+
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
         <div class="nav-container">
-            <h1 class="nav-logo">Farm Connect</h1>
-            <ul class="nav-menu">
-                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
-                <li><a href="#animals" class="nav-link">Animals</a></li>
-                <li><a href="#crops" class="nav-link">Crops</a></li>
-                <li><a href="#vets" class="nav-link">Vets</a></li>
-                <li><a href="#financial" class="nav-link">Financial</a></li>
+            <div class="nav-brand">
+                <h1 class="nav-logo">Farm Connect</h1>
+                <span class="nav-subtitle">Smart Farm Management</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#dashboard" class="nav-link" aria-label="Go to Dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#animals" class="nav-link" aria-label="Manage Animals"><i class="fas fa-cow"></i> Animals</a></li>
+                <li><a href="#crops" class="nav-link" aria-label="Manage Crops"><i class="fas fa-seedling"></i> Crops</a></li>
+                <li><a href="#vets" class="nav-link" aria-label="Find Veterinarians"><i class="fas fa-user-md"></i> Vets</a></li>
+                <li><a href="#financial" class="nav-link" aria-label="Financial Reports"><i class="fas fa-chart-line"></i> Financial</a></li>
+                <li><button id="theme-toggle" class="btn-icon" aria-label="Toggle Dark Mode"><i class="fas fa-moon"></i></button></li>
                 <li><button id="logout-btn" class="btn-secondary">Logout</button></li>
             </ul>
-            <div class="hamburger">
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
     <!-- Authentication Section -->
-    <section id="auth-section" class="auth-section">
+    <section id="auth-section" class="auth-section" aria-label="Authentication">
         <div class="auth-container">
+            <div class="auth-header">
+                <h1 class="auth-title">Welcome to Farm Connect</h1>
+                <p class="auth-subtitle">Manage your farm smarter with our comprehensive platform</p>
+            </div>
             <div class="auth-tabs">
                 <button class="auth-tab active" data-tab="login">Login</button>
                 <button class="auth-tab" data-tab="signup">Sign Up</button>
             </div>
-            
+
             <div id="login-form" class="auth-form active">
-                <h2>Login to Farm Connect</h2>
-                <form id="loginForm">
+                <h2>Login to Your Account</h2>
+                <form id="loginForm" novalidate>
                     <div class="form-group">
-                        <label for="login-email">Email</label>
-                        <input type="email" id="login-email" required>
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required aria-describedby="email-error">
+                        <span id="email-error" class="error-message"></span>
                     </div>
                     <div class="form-group">
                         <label for="login-password">Password</label>
-                        <input type="password" id="login-password" required>
+                        <input type="password" id="login-password" required aria-describedby="password-error">
+                        <span id="password-error" class="error-message"></span>
                     </div>
                     <button type="submit" class="btn-primary">Login</button>
+                    <div class="form-footer">
+                        <a href="#forgot-password" class="forgot-link">Forgot Password?</a>
+                    </div>
                 </form>
             </div>
 
             <div id="signup-form" class="auth-form">
-                <h2>Create Account</h2>
-                <form id="signupForm">
+                <h2>Create New Account</h2>
+                <form id="signupForm" novalidate>
                     <div class="form-group">
                         <label for="signup-name">Full Name</label>
-                        <input type="text" id="signup-name" required>
+                        <input type="text" id="signup-name" required aria-describedby="name-error">
+                        <span id="name-error" class="error-message"></span>
                     </div>
                     <div class="form-group">
-                        <label for="signup-email">Email</label>
-                        <input type="email" id="signup-email" required>
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" required aria-describedby="signup-email-error">
+                        <span id="signup-email-error" class="error-message"></span>
                     </div>
                     <div class="form-group">
                         <label for="signup-password">Password</label>
-                        <input type="password" id="signup-password" required>
+                        <input type="password" id="signup-password" required minlength="6" aria-describedby="signup-password-error">
+                        <span id="signup-password-error" class="error-message"></span>
                     </div>
                     <div class="form-group">
-                        <label for="user-role">Role</label>
-                        <select id="user-role" required>
-                            <option value="">Select Role</option>
+                        <label for="user-role">Account Type</label>
+                        <select id="user-role" required aria-describedby="role-error">
+                            <option value="">Select Your Role</option>
                             <option value="farmer">Farmer</option>
-                            <option value="manager">Manager</option>
+                            <option value="manager">Farm Manager</option>
                             <option value="vet">Veterinarian</option>
                             <option value="accountant">Accountant</option>
                         </select>
+                        <span id="role-error" class="error-message"></span>
                     </div>
-                    <button type="submit" class="btn-primary">Sign Up</button>
+                    <button type="submit" class="btn-primary">Create Account</button>
                 </form>
             </div>
         </div>
@@ -94,57 +126,96 @@
         <!-- Dashboard Overview -->
         <section id="dashboard" class="dashboard-section">
             <div class="dashboard-header">
-                <h2>Dashboard</h2>
-                <div class="date-filter">
-                    <label for="date-range">Period:</label>
-                    <select id="date-range">
-                        <option value="7d">Last 7 days</option>
-                        <option value="30d">Last 30 days</option>
-                        <option value="90d">Last 90 days</option>
-                        <option value="1y">Last year</option>
-                    </select>
+                <div class="header-content">
+                    <h2>Dashboard Overview</h2>
+                    <p class="dashboard-subtitle">Monitor your farm's performance at a glance</p>
+                </div>
+                <div class="dashboard-actions">
+                    <div class="date-filter">
+                        <label for="date-range">Period:</label>
+                        <select id="date-range">
+                            <option value="7d">Last 7 days</option>
+                            <option value="30d">Last 30 days</option>
+                            <option value="90d">Last 90 days</option>
+                            <option value="1y">Last year</option>
+                        </select>
+                    </div>
+                    <button id="refresh-data" class="btn-icon" aria-label="Refresh Data"><i class="fas fa-sync-alt"></i></button>
                 </div>
             </div>
 
             <div class="stats-grid">
-                <div class="stat-card">
-                    <i class="fas fa-cow"></i>
+                <div class="stat-card" data-stat="animals">
+                    <div class="stat-icon">
+                        <i class="fas fa-cow"></i>
+                    </div>
                     <div class="stat-info">
                         <h3 id="total-animals">0</h3>
                         <p>Total Animals</p>
+                        <span class="stat-change positive">+5% from last month</span>
                     </div>
                 </div>
-                <div class="stat-card">
-                    <i class="fas fa-seedling"></i>
+                <div class="stat-card" data-stat="crops">
+                    <div class="stat-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
                     <div class="stat-info">
                         <h3 id="total-crops">0</h3>
                         <p>Active Crops</p>
+                        <span class="stat-change positive">+12% from last month</span>
                     </div>
                 </div>
-                <div class="stat-card">
-                    <i class="fas fa-dollar-sign"></i>
+                <div class="stat-card" data-stat="income">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
                     <div class="stat-info">
                         <h3 id="total-income">$0</h3>
                         <p>Total Income</p>
+                        <span class="stat-change positive">+8% from last month</span>
                     </div>
                 </div>
-                <div class="stat-card">
-                    <i class="fas fa-chart-line"></i>
+                <div class="stat-card" data-stat="profit">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
                     <div class="stat-info">
                         <h3 id="profit-loss">$0</h3>
                         <p>Profit/Loss</p>
+                        <span class="stat-change negative">-2% from last month</span>
                     </div>
                 </div>
             </div>
 
             <div class="charts-grid">
                 <div class="chart-container">
-                    <h3>Income vs Expenses</h3>
+                    <div class="chart-header">
+                        <h3>Income vs Expenses</h3>
+                        <div class="chart-actions">
+                            <button class="chart-btn" data-chart="income-expense"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
                     <canvas id="income-expense-chart"></canvas>
                 </div>
                 <div class="chart-container">
-                    <h3>Animal Health Overview</h3>
+                    <div class="chart-header">
+                        <h3>Animal Health Overview</h3>
+                        <div class="chart-actions">
+                            <button class="chart-btn" data-chart="health"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
                     <canvas id="animal-health-chart"></canvas>
+                </div>
+                <div class="chart-container full-width">
+                    <div class="chart-header">
+                        <h3>Farm Activity Timeline</h3>
+                        <div class="chart-actions">
+                            <button class="chart-btn" data-chart="timeline"><i class="fas fa-download"></i></button>
+                        </div>
+                    </div>
+                    <div id="activity-timeline" class="activity-timeline">
+                        <!-- Activity items will be loaded here -->
+                    </div>
                 </div>
             </div>
         </section>
@@ -152,20 +223,56 @@
         <!-- Animals Section -->
         <section id="animals" class="content-section hidden">
             <div class="section-header">
-                <h2>Animal Management</h2>
-                <button id="add-animal-btn" class="btn-primary">Add Animal</button>
+                <div class="header-content">
+                    <h2>Livestock Management</h2>
+                    <p class="section-subtitle">Track and manage your animals efficiently</p>
+                </div>
+                <div class="section-actions">
+                    <div class="search-box">
+                        <input type="text" id="animal-search" placeholder="Search animals...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button id="add-animal-btn" class="btn-primary">Add Animal</button>
+                </div>
+            </div>
+
+            <div class="filters-bar">
+                <select id="animal-species-filter">
+                    <option value="">All Species</option>
+                    <option value="cow">Cows</option>
+                    <option value="sheep">Sheep</option>
+                    <option value="goat">Goats</option>
+                    <option value="pig">Pigs</option>
+                    <option value="chicken">Chickens</option>
+                </select>
+                <select id="animal-status-filter">
+                    <option value="">All Status</option>
+                    <option value="healthy">Healthy</option>
+                    <option value="sick">Sick</option>
+                    <option value="under_treatment">Under Treatment</option>
+                </select>
+                <button id="clear-filters" class="btn-secondary">Clear Filters</button>
             </div>
 
             <div class="animals-grid" id="animals-list">
                 <!-- Animals will be loaded here -->
+            </div>
+
+            <div class="pagination" id="animals-pagination">
+                <!-- Pagination will be added here -->
             </div>
         </section>
 
         <!-- Crops Section -->
         <section id="crops" class="content-section hidden">
             <div class="section-header">
-                <h2>Crop Management</h2>
-                <button id="add-crop-btn" class="btn-primary">Add Crop</button>
+                <div class="header-content">
+                    <h2>Crop Management</h2>
+                    <p class="section-subtitle">Monitor your crops from planting to harvest</p>
+                </div>
+                <div class="section-actions">
+                    <button id="add-crop-btn" class="btn-primary">Add Crop</button>
+                </div>
             </div>
 
             <div class="crops-grid" id="crops-list">
@@ -176,18 +283,35 @@
         <!-- Vets Section -->
         <section id="vets" class="content-section hidden">
             <div class="section-header">
-                <h2>Veterinarian Directory</h2>
-                <button id="find-nearby-vets-btn" class="btn-primary">Find Nearby Vets</button>
+                <div class="header-content">
+                    <h2>Veterinary Services</h2>
+                    <p class="section-subtitle">Find and connect with local veterinarians</p>
+                </div>
+                <div class="section-actions">
+                    <button id="find-nearby-vets-btn" class="btn-primary">Find Nearby Vets</button>
+                    <button id="add-vet-btn" class="btn-secondary">Register as Vet</button>
+                </div>
             </div>
 
             <div class="vet-filters">
-                <input type="text" id="vet-search" placeholder="Search vets...">
-                <select id="vet-specialty">
-                    <option value="">All Specialties</option>
-                    <option value="large-animal">Large Animal</option>
-                    <option value="small-animal">Small Animal</option>
-                    <option value="equine">Equine</option>
-                </select>
+                <div class="filter-group">
+                    <input type="text" id="vet-search" placeholder="Search veterinarians...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="filter-group">
+                    <select id="vet-specialty">
+                        <option value="">All Specialties</option>
+                        <option value="large-animal">Large Animal</option>
+                        <option value="small-animal">Small Animal</option>
+                        <option value="equine">Equine</option>
+                        <option value="mixed">Mixed Practice</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="vet-distance">Max Distance (km):</label>
+                    <input type="range" id="vet-distance" min="5" max="100" value="50">
+                    <span id="distance-value">50 km</span>
+                </div>
             </div>
 
             <div class="vets-grid" id="vets-list">
@@ -198,8 +322,11 @@
         <!-- Financial Section -->
         <section id="financial" class="content-section hidden">
             <div class="section-header">
-                <h2>Financial Management</h2>
-                <div class="financial-actions">
+                <div class="header-content">
+                    <h2>Financial Management</h2>
+                    <p class="section-subtitle">Track sales, expenses, and profits</p>
+                </div>
+                <div class="section-actions">
                     <button id="add-sale-btn" class="btn-secondary">Add Sale</button>
                     <button id="add-expense-btn" class="btn-secondary">Add Expense</button>
                     <button id="export-data-btn" class="btn-secondary">Export Data</button>
@@ -207,17 +334,36 @@
             </div>
 
             <div class="financial-summary">
-                <div class="summary-card">
+                <div class="summary-card income">
                     <h3>Total Sales</h3>
                     <p id="total-sales">$0</p>
+                    <i class="fas fa-arrow-up"></i>
                 </div>
-                <div class="summary-card">
+                <div class="summary-card expense">
                     <h3>Total Expenses</h3>
                     <p id="total-expenses">$0</p>
+                    <i class="fas fa-arrow-down"></i>
                 </div>
-                <div class="summary-card">
+                <div class="summary-card profit">
                     <h3>Outstanding Debts</h3>
                     <p id="outstanding-debts">$0</p>
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="summary-card">
+                    <h3>Net Profit</h3>
+                    <p id="net-profit">$0</p>
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+
+            <div class="financial-charts">
+                <div class="chart-container">
+                    <h3>Monthly Cash Flow</h3>
+                    <canvas id="cash-flow-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Expense Breakdown</h3>
+                    <canvas id="expense-breakdown-chart"></canvas>
                 </div>
             </div>
         </section>
@@ -226,40 +372,62 @@
     <!-- Modals -->
     <div id="animal-modal" class="modal">
         <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2 id="modal-title">Add Animal</h2>
-            <form id="animal-form">
-                <div class="form-group">
-                    <label for="animal-name">Name</label>
-                    <input type="text" id="animal-name" required>
+            <div class="modal-header">
+                <h2 id="modal-title">Add Animal</h2>
+                <button class="modal-close" aria-label="Close Modal">&times;</button>
+            </div>
+            <form id="animal-form" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="animal-name">Name</label>
+                        <input type="text" id="animal-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="animal-species">Species</label>
+                        <select id="animal-species" required>
+                            <option value="">Select Species</option>
+                            <option value="cow">Cow</option>
+                            <option value="sheep">Sheep</option>
+                            <option value="goat">Goat</option>
+                            <option value="pig">Pig</option>
+                            <option value="chicken">Chicken</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="animal-species">Species</label>
-                    <select id="animal-species" required>
-                        <option value="">Select Species</option>
-                        <option value="cow">Cow</option>
-                        <option value="sheep">Sheep</option>
-                        <option value="goat">Goat</option>
-                        <option value="pig">Pig</option>
-                        <option value="chicken">Chicken</option>
-                    </select>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="animal-breed">Breed</label>
+                        <input type="text" id="animal-breed">
+                    </div>
+                    <div class="form-group">
+                        <label for="animal-birth-date">Birth Date</label>
+                        <input type="date" id="animal-birth-date">
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="animal-breed">Breed</label>
-                    <input type="text" id="animal-breed">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="animal-weight">Weight (kg)</label>
+                        <input type="number" id="animal-weight" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="animal-gender">Gender</label>
+                        <select id="animal-gender">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="animal-birth-date">Birth Date</label>
-                    <input type="date" id="animal-birth-date">
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Animal</button>
                 </div>
-                <div class="form-group">
-                    <label for="animal-weight">Weight (kg)</label>
-                    <input type="number" id="animal-weight" step="0.1">
-                </div>
-                <button type="submit" class="btn-primary">Save Animal</button>
             </form>
         </div>
     </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
 
     <script src="app.js"></script>
 </body>
